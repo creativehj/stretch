@@ -1,6 +1,6 @@
 /* 알림 받기와 누르기 */
 const B = new URL('./', self.location).pathname; /* 하위 주소에 올려도 맞게 */
-const C = 'st-1ddd48a9', F = ['', 'app.js', 'app.css', 'manifest.webmanifest', 'icon-180.png'].map(x => B + x);
+const C = 'st-6c3b3ac9', F = ['', 'app.js', 'app.css', 'manifest.webmanifest', 'icon-180.png'].map(x => B + x);
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F))) });
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('st-') && k !== C && k !== 'st-go') await caches.delete(k); await self.clients.claim() })()));
 self.addEventListener('fetch', e => {
